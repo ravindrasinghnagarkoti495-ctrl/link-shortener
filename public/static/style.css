@@ -1,4 +1,179 @@
-/* Palette: midnight navy and powder blue, with soft gradients. */
+/* Palette: midnight navy and powder blue, with soft gradients.
+   Theme colours are registered with @property so gradients can be built from them. */
+
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f5f9fd;
+}
+
+@property --surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.72);
+}
+
+@property --surface-solid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(27, 42, 74, 0.1);
+}
+
+@property --line-strong {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(27, 42, 74, 0.18);
+}
+
+@property --text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #13213f;
+}
+
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #56657f;
+}
+
+@property --faint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #93a1b8;
+}
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1b2a4a;
+}
+
+@property --accent-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --accent-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e3edf8;
+}
+
+@property --em {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5f83b8;
+}
+
+@property --danger {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b45d6a;
+}
+
+@property --danger-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f6e3e6;
+}
+
+@property --card-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.88);
+}
+
+@property --card-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(227, 237, 248, 0.62);
+}
+
+@property --acc-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2c4a7c;
+}
+
+@property --acc-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0f1b33;
+}
+
+@property --txt-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2c4a7c;
+}
+
+@property --txt-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7aa0d4;
+}
+
+@property --bar-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a9c4e2;
+}
+
+@property --bar-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2c4a7c;
+}
+
+@property --wash-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(196, 218, 240, 1);
+}
+
+@property --wash-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(169, 196, 226, 0.75);
+}
+
+@property --wash-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(44, 74, 124, 0.26);
+}
+
+@property --wash-4 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(221, 233, 246, 1);
+}
+
+@property --focus {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(95, 131, 184, 0.25);
+}
+
+@property --shade {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(15, 27, 51, 0.22);
+}
+
+@property --shade-lg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(15, 27, 51, 0.32);
+}
 
 :root {
   --snow: #f5f9fd;
@@ -10,7 +185,7 @@
   --navy: #1b2a4a;
   --navy-deep: #0f1b33;
 
-  --bg: var(--snow);
+  --bg: #f5f9fd;
   --surface: rgba(255, 255, 255, 0.72);
   --surface-solid: #ffffff;
   --line: rgba(27, 42, 74, 0.1);
@@ -18,27 +193,36 @@
   --text: #13213f;
   --muted: #56657f;
   --faint: #93a1b8;
-  --accent: var(--navy);
+  --accent: #1b2a4a;
   --accent-text: #ffffff;
-  --accent-soft: var(--powder-pale);
-  --em: var(--powder-deep);
+  --accent-soft: #e3edf8;
+  --em: #5f83b8;
   --danger: #b45d6a;
   --danger-soft: #f6e3e6;
-
-  --grad-accent: linear-gradient(140deg, var(--navy-mid), var(--navy-deep));
-  --grad-text: linear-gradient(100deg, var(--navy-mid) 10%, #7aa0d4 90%);
-  --grad-card: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(227, 237, 248, 0.62));
-  --grad-bar: linear-gradient(180deg, #a9c4e2, #2c4a7c);
-
+  --card-a: rgba(255, 255, 255, 0.88);
+  --card-b: rgba(227, 237, 248, 0.62);
+  --acc-a: #2c4a7c;
+  --acc-b: #0f1b33;
+  --txt-a: #2c4a7c;
+  --txt-b: #7aa0d4;
+  --bar-a: #a9c4e2;
+  --bar-b: #2c4a7c;
   --wash-1: rgba(196, 218, 240, 1);
   --wash-2: rgba(169, 196, 226, 0.75);
   --wash-3: rgba(44, 74, 124, 0.26);
   --wash-4: rgba(221, 233, 246, 1);
+  --focus: rgba(95, 131, 184, 0.25);
+  --shade: rgba(15, 27, 51, 0.22);
+  --shade-lg: rgba(15, 27, 51, 0.32);
+
+  --grad-accent: linear-gradient(140deg, var(--acc-a), var(--acc-b));
+  --grad-text: linear-gradient(100deg, var(--txt-a) 10%, var(--txt-b) 90%);
+  --grad-card: linear-gradient(160deg, var(--card-a), var(--card-b));
+  --grad-bar: linear-gradient(180deg, var(--bar-a), var(--bar-b));
 
   --shadow-sm: 0 1px 2px rgba(15, 27, 51, 0.05);
-  --shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 12px 32px -14px rgba(15, 27, 51, 0.22);
-  --shadow-lg: 0 2px 4px rgba(15, 27, 51, 0.04), 0 24px 48px -20px rgba(15, 27, 51, 0.32);
-  --focus: rgba(95, 131, 184, 0.25);
+  --shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 12px 32px -14px var(--shade);
+  --shadow-lg: 0 2px 4px rgba(15, 27, 51, 0.04), 0 24px 48px -20px var(--shade-lg);
   --radius: 22px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -60,20 +244,28 @@
   --em: #b8cfe6;
   --danger: #e9a3ad;
   --danger-soft: rgba(233, 163, 173, 0.14);
-
-  --grad-accent: linear-gradient(140deg, #cfe0f1, #8fb3dc);
-  --grad-text: linear-gradient(100deg, #cfe0f1 10%, #7aa0d4 90%);
-  --grad-card: linear-gradient(160deg, rgba(27, 44, 78, 0.8), rgba(15, 27, 51, 0.6));
-  --grad-bar: linear-gradient(180deg, #cfe0f1, #5f83b8);
-
+  --card-a: rgba(27, 44, 78, 0.8);
+  --card-b: rgba(15, 27, 51, 0.6);
+  --acc-a: #cfe0f1;
+  --acc-b: #8fb3dc;
+  --txt-a: #cfe0f1;
+  --txt-b: #7aa0d4;
+  --bar-a: #cfe0f1;
+  --bar-b: #5f83b8;
   --wash-1: rgba(44, 74, 124, 0.6);
   --wash-2: rgba(169, 196, 226, 0.14);
   --wash-3: rgba(27, 42, 74, 0.8);
   --wash-4: rgba(15, 27, 51, 0.85);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.25), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
   --focus: rgba(184, 207, 230, 0.25);
+  --shade: rgba(0, 0, 0, 0.6);
+  --shade-lg: rgba(0, 0, 0, 0.7);
   color-scheme: dark;
+}
+
+/* While the theme switches, elements don't run their own colour transitions (dozens of
+   them at once is what made it feel laggy). The day / night switch keeps its animation. */
+.theme-switching *:not(.daynight, .daynight *) {
+  transition: none !important;
 }
 
 * {
@@ -165,11 +357,6 @@ button {
 /* ---------- top bar ---------- */
 
 .topbar {
-  /* the top bar stays above the theme wipe, so let its colours ease across */
-  transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
   position: sticky;
   top: 14px;
   z-index: 10;

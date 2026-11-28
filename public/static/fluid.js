@@ -53,9 +53,29 @@ function startFluid() {
   resize()
   window.addEventListener('resize', resize)
 
+  // [r, g, b, a] per blob colour; the canvas blends between the two sets when the theme
+  // changes, so the background shifts at the same pace as the rest of the page
   const palettes = {
-    light: ['rgba(169, 196, 226, 0.85)', 'rgba(207, 224, 241, 0.95)', 'rgba(44, 74, 124, 0.32)', 'rgba(122, 160, 212, 0.55)'],
-    dark: ['rgba(44, 74, 124, 0.75)', 'rgba(95, 131, 184, 0.35)', 'rgba(15, 27, 51, 0.9)', 'rgba(169, 196, 226, 0.18)'],
+    light: [
+      [169, 196, 226, 0.85],
+      [207, 224, 241, 0.95],
+      [44, 74, 124, 0.32],
+      [122, 160, 212, 0.55],
+    ],
+    dark: [
+      [44, 74, 124, 0.75],
+      [95, 131, 184, 0.35],
+      [15, 27, 51, 0.9],
+      [169, 196, 226, 0.18],
+    ],
+  }
+  let mix = isDark() ? 1 : 0 // 0 = light, 1 = dark
+
+  function blobColor(i) {
+    const a = palettes.light[i]
+    const b = palettes.dark[i]
+    const c = a.map((v, k) => v + (b[k] - v) * mix)
+    return `rgba(${c[0] | 0}, ${c[1] | 0}, ${c[2] | 0}, ${c[3].toFixed(3)})`
   }
 
   // each blob orbits its home position on its own slow rhythm
@@ -96,12 +116,6 @@ function startFluid() {
   }
 
   function frame(time) {
-    // hold still while the day/night switch is animating (see theme.js)
-    if (root.classList.contains('theme-switching')) {
-      requestAnimationFrame(frame)
-      return
-    }
-
     // --- scroll inertia ---
     const scroll = window.scrollY
     velocity += (scroll - lastScroll) * 0.6
@@ -120,9 +134,9 @@ function startFluid() {
     }
 
     // --- blobs ---
-    const palette = isDark() ? palettes.dark : palettes.light
+    mix += ((isDark() ? 1 : 0) - mix) * 0.08
     ctx.clearRect(0, 0, width, height)
-    ctx.globalCompositeOperation = isDark() ? 'screen' : 'source-over'
+    ctx.globalCompositeOperation = 'source-over'
     const scrollShift = (scroll * SCALE) / 3
 
     for (const b of blobs) {
@@ -163,7 +177,7 @@ function startFluid() {
       ctx.rotate(angle)
       ctx.scale(stretch, 1 / stretch)
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r)
-      g.addColorStop(0, palette[b.color])
+      g.addColorStop(0, blobColor(b.color))
       g.addColorStop(1, 'rgba(0, 0, 0, 0)')
       ctx.fillStyle = g
       ctx.beginPath()
