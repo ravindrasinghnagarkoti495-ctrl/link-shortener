@@ -473,29 +473,22 @@ fieldset.field legend {
 }
 
 /*
-  Expiry choices: "fold" buttons, the top-left corner peels down on hover.
-  From Uiverse.io by ferlagher - https://uiverse.io/ferlagher/afraid-dingo-99
-  MIT License, Copyright (c) ferlagher (Fernanda Laguna Hermida)
-  Adapted to radio buttons and the navy / powder blue palette.
+  Expiry choices: outlined text that fills with colour on hover.
+  From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/quick-chicken-50
+  MIT License, Copyright (c) satyamchaudharydev (satyam)
+  Adapted to radio buttons (the chosen one stays filled) and the navy / powder blue palette.
 */
 .pills {
-  /* colour of the card behind the buttons, shown where the corner folds away */
-  --fold-bg: #f6f9fd;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 2px 0 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .pills {
-    --fold-bg: #17264a;
-  }
+  gap: 6px 22px;
+  padding: 4px 0 2px;
 }
 
 .pill {
   position: relative;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .pill input {
@@ -504,86 +497,61 @@ fieldset.field legend {
   pointer-events: none;
 }
 
-.pill span {
-  /* face colour, plus the underside of the fold (darker edge, then the face colour) */
-  --pill-bg: #ffffff;
-  --fold-a: #c9d8ea;
-  --fold-b: #e6eef8;
+.stroke-btn {
+  --border-right: 4px;
+  --text-stroke-color: rgba(27, 42, 74, 0.45);
+  --animation-color: #2c4a7c;
+  --fs-size: 1.15em;
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  /* a little extra room on the left so the folded corner doesn't cover the text */
-  padding: 0.7em 1.4em 0.7em 1.8em;
-  border: none;
-  border-radius: 0.5em;
-  background: var(--pill-bg);
-  color: var(--muted);
-  font-size: 14px;
+  display: inline-block;
+  letter-spacing: 3px;
+  font-size: var(--fs-size);
+  font-family: 'Inter', Arial, sans-serif;
   font-weight: 700;
+  line-height: 1.6;
+  text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0.5em 0.5em 0.5em rgba(15, 27, 51, 0.16);
-}
-
-.pill span::before {
-  position: absolute;
-  content: '';
-  height: 0;
-  width: 0;
-  top: 0;
-  left: 0;
-  background: linear-gradient(
-    135deg,
-    var(--fold-bg) 0%,
-    var(--fold-bg) 50%,
-    var(--fold-a) 50%,
-    var(--fold-b) 60%
-  );
-  border-radius: 0 0 0.5em 0;
-  box-shadow: 0.2em 0.2em 0.2em rgba(15, 27, 51, 0.25);
-  transition: 0.3s;
-}
-
-.pill:hover span::before,
-.pill input:focus-visible + span::before {
-  width: 1.6em;
-  height: 1.6em;
-}
-
-.pill:hover span {
-  color: var(--text);
-}
-
-.pill input:checked + span {
-  --fold-a: #0f1b33;
-  --fold-b: #2c4a7c;
-  background: var(--grad-accent);
-  color: var(--accent-text);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-stroke-color);
 }
 
 @media (prefers-color-scheme: dark) {
-  .pill span {
-    --pill-bg: #1f3157;
-    --fold-a: #0f1b33;
-    --fold-b: #1b2a4a;
-    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.35);
-  }
-
-  .pill input:checked + span {
-    --fold-a: #6f93c7;
-    --fold-b: #a9c4e2;
+  .stroke-btn {
+    --text-stroke-color: rgba(232, 239, 248, 0.55);
+    --animation-color: #a9c4e2;
   }
 }
 
-/* pressed: the button sinks towards its shadow */
-.pills .pill:active span {
-  scale: 1;
-  box-shadow: 0.2em 0.2em 0.3em rgba(15, 27, 51, 0.25);
-  transform: translate(0.1em, 0.1em);
+.stroke-btn__fill {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 0%;
+  overflow: hidden;
+  color: var(--animation-color);
+  /* the bar only shows while filling, so idle options read as plain outlined text */
+  border-right: var(--border-right) solid transparent;
+  transition: 0.5s;
+  -webkit-text-stroke: 1px var(--animation-color);
 }
 
-.pill input:focus-visible + span {
+.pill:hover .stroke-btn__fill,
+.pill input:focus-visible + .stroke-btn .stroke-btn__fill {
+  width: 100%;
+  border-right-color: var(--animation-color);
+  filter: drop-shadow(0 0 23px var(--animation-color));
+}
+
+/* the chosen option stays filled, without the glow and the cursor bar */
+.pill input:checked + .stroke-btn .stroke-btn__fill {
+  width: 100%;
+  border-right-color: transparent;
+}
+
+.pill input:focus-visible + .stroke-btn {
   outline: 2px solid var(--powder);
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .field small {
@@ -1282,7 +1250,6 @@ input[type='range'] {
 .icon-btn,
 .chip,
 .swatch,
-.pill span,
 .options summary {
   position: relative;
   overflow: hidden;
@@ -1298,7 +1265,6 @@ input[type='range'] {
 .icon-btn:active,
 .chip:active,
 .swatch:active,
-.pill:active span,
 .options summary:active {
   scale: 0.94;
   transition-duration: 0.08s;

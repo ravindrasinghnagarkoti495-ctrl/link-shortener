@@ -6,7 +6,7 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const PRESSABLE = '.btn, .tab, .icon-btn, .chip, .swatch, .pill, .options summary'
+const PRESSABLE = '.btn, .tab, .icon-btn, .chip, .swatch, .options summary'
 
 // ---------- ripple ----------
 
@@ -14,8 +14,7 @@ document.addEventListener('pointerdown', (e) => {
   if (reduceMotion || e.button !== 0) return
   const target = e.target.closest(PRESSABLE)
   if (!target || target.disabled) return
-  // pills ripple inside their visible span, not the invisible label around it
-  const host = target.classList.contains('pill') ? target.querySelector('span') : target
+  const host = target
 
   const rect = host.getBoundingClientRect()
   const size = Math.max(rect.width, rect.height) * 2.4
