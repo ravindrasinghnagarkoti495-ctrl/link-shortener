@@ -122,7 +122,7 @@ form.addEventListener('submit', async (e) => {
   const body = { url }
   const alias = $('#alias').value.trim()
   if (alias) body.alias = alias
-  const expires = $('#expires').value
+  const expires = form.querySelector('input[name="expires"]:checked')?.value
   if (expires) body.expires_in_days = Number(expires)
 
   const button = $('#shorten-btn')

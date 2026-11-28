@@ -417,7 +417,7 @@ h1 em {
 
 .options__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-top: 14px;
   animation: rise 0.35s var(--ease) both;
@@ -430,6 +430,72 @@ h1 em {
   min-width: 0;
   font-size: 13px;
   color: var(--muted);
+}
+
+fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.field legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+/* expiry choices as pills instead of a native dropdown */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill span {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 0.25s var(--ease),
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.25s var(--ease),
+    transform 0.2s var(--spring);
+}
+
+.pill:hover span {
+  border-color: var(--powder);
+  color: var(--text);
+}
+
+.pill input:checked + span {
+  border-color: transparent;
+  background: var(--grad-accent);
+  color: var(--accent-text);
+  box-shadow: 0 8px 18px -10px rgba(15, 27, 51, 0.7);
+  transform: scale(1.03);
+}
+
+.pill input:focus-visible + span {
+  outline: 2px solid var(--powder);
+  outline-offset: 2px;
 }
 
 .field small {
