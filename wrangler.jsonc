@@ -10,7 +10,7 @@
       "binding": "DB",
       "database_name": "snip",
       // replace with the id printed by: uv run pywrangler d1 create snip
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8635e0ab-63cd-4b95-a797-97500957c8db",
       "migrations_dir": "migrations"
     }
   ],

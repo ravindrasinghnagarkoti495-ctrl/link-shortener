@@ -6,6 +6,8 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white)
 
+**Live:** https://snip.ravindrasinghnagarkoti495.workers.dev
+
 A small link shortener with click stats and a QR code generator. The backend is FastAPI, and
 the front end is plain HTML, CSS and JS with no build step.
 
