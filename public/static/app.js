@@ -97,7 +97,10 @@ document.querySelectorAll('.tab').forEach((tab) => {
   })
 })
 
-$('#host-prefix').textContent = `${location.host}/`
+$('#host-prefix').textContent = location.host
+$('#alias').addEventListener('input', (e) => {
+  $('#alias-echo').textContent = e.target.value.trim() || 'my-cv'
+})
 
 // ---------- shorten ----------
 
@@ -151,6 +154,7 @@ form.addEventListener('submit', async (e) => {
     save(saved)
     renderLinks()
     form.reset()
+    $('#alias-echo').textContent = 'my-cv'
   } catch {
     showError('Couldn’t reach the server, try again')
   } finally {

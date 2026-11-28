@@ -19,6 +19,10 @@ The same code runs in two places: as a normal server with SQLite (Docker / uvico
 - see how many times each link was clicked, a 7-day chart and where the clicks came from
 - set links to stop working after 1, 7, 30 or 90 days
 - a separate QR tool for any link or text, with colour presets and size
+- fluid motion: soft blobs drift behind the page and follow the pointer, the heading's words
+  float away at different speeds as you scroll, and cards lean with scroll speed before
+  settling back. It's plain canvas and spring physics (`public/static/fluid.js`), and it
+  switches off for anyone who prefers reduced motion
 
 ## Running it locally
 

@@ -16,6 +16,7 @@
   </head>
   <body>
     <div class="wash" aria-hidden="true"></div>
+    <canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
 
     <header class="topbar">
       <a class="brand" href="/">
@@ -38,11 +39,14 @@
       <section id="panel-shorten" role="tabpanel" aria-labelledby="tab-shorten">
         <div class="hero">
           <p class="eyebrow">Link shortener</p>
-          <h1>Long links, <em>made short.</em></h1>
-          <p class="muted">Paste a link to get a short one, a QR code and a count of every click.</p>
+          <h1 class="flow-title">
+            <span class="w">Long</span> <span class="w">links,</span>
+            <em><span class="w">made</span> <span class="w">short.</span></em>
+          </h1>
+          <p class="muted flow-sub">Paste a link to get a short one, a QR code and a count of every click.</p>
         </div>
 
-        <form class="card shorten" id="shorten-form" novalidate>
+        <form class="card shorten" id="shorten-form" novalidate data-reveal>
           <div class="shorten__row">
             <input id="url" name="url" type="url" placeholder="https://example.com/a/really/long/link" aria-label="Link to shorten" required autocomplete="off" />
             <button class="btn btn--primary" type="submit" id="shorten-btn">Shorten</button>
@@ -54,9 +58,10 @@
               <label class="field">
                 <span>Custom name <small>(optional)</small></span>
                 <span class="prefixed">
-                  <span class="prefixed__host" id="host-prefix">snip/</span>
+                  <span class="prefixed__host" aria-hidden="true">/</span>
                   <input id="alias" name="alias" type="text" placeholder="my-cv" maxlength="32" autocomplete="off" />
                 </span>
+                <small class="field__hint" id="alias-preview">Your link: <b id="host-prefix">snip</b>/<b id="alias-echo">my-cv</b></small>
               </label>
               <label class="field">
                 <span>Stops working after</span>
@@ -94,7 +99,7 @@
           </div>
         </article>
 
-        <section class="history" aria-labelledby="history-title">
+        <section class="history" aria-labelledby="history-title" data-reveal>
           <div class="history__head">
             <h2 id="history-title">Your links</h2>
             <p class="muted small">Saved in this browser only.</p>
@@ -105,17 +110,45 @@
             <p>Links you shorten will show up here, with their clicks.</p>
           </div>
         </section>
+
+        <section class="steps" aria-labelledby="steps-title">
+          <p class="eyebrow" data-reveal>How it works</p>
+          <h2 id="steps-title" class="steps__title" data-reveal>Three steps, <em>no sign-up.</em></h2>
+          <ol class="steps__list">
+            <li class="step" data-reveal style="--i: 0">
+              <span class="step__num">01</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9zM5 15V5h10" /></svg>
+              <h3>Paste a link</h3>
+              <p>Any http or https address. Give it your own name if you like, or let Snip pick one.</p>
+            </li>
+            <li class="step" data-reveal style="--i: 1">
+              <span class="step__num">02</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z" /></svg>
+              <h3>Share it anywhere</h3>
+              <p>Copy the short link, or download its QR code for a poster, a slide or a business card.</p>
+            </li>
+            <li class="step" data-reveal style="--i: 2">
+              <span class="step__num">03</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+              <h3>Watch the clicks</h3>
+              <p>See every click, a 7-day chart and where people came from. Links can expire on their own.</p>
+            </li>
+          </ol>
+        </section>
       </section>
 
       <!-- ============ QR ============ -->
       <section id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
         <div class="hero">
           <p class="eyebrow">QR code generator</p>
-          <h1>Any link, <em>scannable.</em></h1>
-          <p class="muted">Type a link or any text, pick your colours, download as PNG or SVG.</p>
+          <h1 class="flow-title">
+            <span class="w">Any</span> <span class="w">link,</span>
+            <em><span class="w">scannable.</span></em>
+          </h1>
+          <p class="muted flow-sub">Type a link or any text, pick your colours, download as PNG or SVG.</p>
         </div>
 
-        <div class="card qr-tool">
+        <div class="card qr-tool" data-reveal>
           <div class="qr-tool__form">
             <label class="field">
               <span>Link or text</span>
@@ -156,5 +189,6 @@
     <div class="toast" id="toast" role="status" hidden></div>
 
     <script type="module" src="/static/app.js"></script>
+    <script type="module" src="/static/fluid.js"></script>
   </body>
 </html>
