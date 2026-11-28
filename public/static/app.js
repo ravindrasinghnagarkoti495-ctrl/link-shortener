@@ -97,6 +97,8 @@ document.querySelectorAll('.tab').forEach((tab) => {
       document.getElementById(t.getAttribute('aria-controls')).hidden = !active
     })
     if (tab.dataset.tab === 'qr') renderQrTool()
+    // keep the open tab in the address, so /#qr can be shared and survives a reload
+    history.replaceState(null, '', tab.dataset.tab === 'qr' ? '#qr' : location.pathname)
   })
 })
 
@@ -157,6 +159,11 @@ form.addEventListener('submit', async (e) => {
     })
     save(saved)
     renderLinks()
+
+// open the QR tool straight away when the link ends in #qr
+if (location.hash === '#qr') {
+  document.getElementById('tab-qr').click()
+}
     form.reset()
     $('#alias-echo').textContent = 'my-cv'
   } catch {
@@ -258,6 +265,11 @@ async function removeLink(link) {
   if (res.ok || res.status === 404) {
     save(loadSaved().filter((l) => l.code !== link.code))
     renderLinks()
+
+// open the QR tool straight away when the link ends in #qr
+if (location.hash === '#qr') {
+  document.getElementById('tab-qr').click()
+}
     toast('Link deleted')
   } else {
     toast('Couldn’t delete that link')
@@ -412,3 +424,8 @@ $('#qr-preview').addEventListener('load', (e) => {
 })
 
 renderLinks()
+
+// open the QR tool straight away when the link ends in #qr
+if (location.hash === '#qr') {
+  document.getElementById('tab-qr').click()
+}
