@@ -341,9 +341,9 @@ const iconTrash = () => svgIcon('M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12')
 // ---------- QR tool ----------
 
 const PRESETS = [
-  ['Forest on ivory', '#2b3e31', '#faf7ef'],
-  ['Sage on white', '#5e7a57', '#ffffff'],
-  ['Ivory on forest', '#faf7ef', '#3d5545'],
+  ['Midnight on white', '#13213f', '#ffffff'],
+  ['Navy on powder blue', '#1b2a4a', '#e3edf8'],
+  ['Powder blue on midnight', '#e3edf8', '#0f1b33'],
   ['Classic', '#000000', '#ffffff'],
 ]
 

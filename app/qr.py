@@ -14,7 +14,7 @@ def parse_color(value: str) -> str:
     return f"#{match.group(1).lower()}"
 
 
-def make_qr(data: str, fmt: str = "png", size: int = 10, fg: str = "#2b3e31", bg: str = "#faf7ef") -> Tuple[bytes, str]:
+def make_qr(data: str, fmt: str = "png", size: int = 10, fg: str = "#13213f", bg: str = "#ffffff") -> Tuple[bytes, str]:
     """Render ``data`` as a QR code. Returns (bytes, media type).
 
     Error correction "M" survives ~15% damage, enough for printing on a flyer, while

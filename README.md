@@ -48,7 +48,7 @@ Settings come from environment variables:
 | `POST` | `/api/links` | create a short link. Body: `{"url": "...", "alias": "optional", "expires_in_days": 30}` |
 | `GET` | `/api/links/{code}` | link details plus clicks, last click, clicks per day and top referrers |
 | `DELETE` | `/api/links/{code}` | delete a link. Needs the `X-Manage-Token` header |
-| `GET` | `/api/links/{code}/qr` | QR code for the short link (`?format=svg&size=10&fg=2b3e31&bg=faf7ef`) |
+| `GET` | `/api/links/{code}/qr` | QR code for the short link (`?format=svg&size=10&fg=13213f&bg=ffffff`) |
 | `GET` | `/api/qr?data=...` | QR code for any text, same options |
 | `GET` | `/{code}` | redirects to the original link and counts the click |
 

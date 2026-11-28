@@ -99,8 +99,8 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         request: Request,
         format: str = Query("png", pattern="^(png|svg)$"),
         size: int = Query(10, ge=1, le=40),
-        fg: str = "2b3e31",
-        bg: str = "faf7ef",
+        fg: str = "13213f",
+        bg: str = "ffffff",
     ):
         if store.get(code) is None:
             raise LinkError("Link not found", status=404)
@@ -111,8 +111,8 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         data: str = Query(..., min_length=1, max_length=2000),
         format: str = Query("png", pattern="^(png|svg)$"),
         size: int = Query(10, ge=1, le=40),
-        fg: str = "2b3e31",
-        bg: str = "faf7ef",
+        fg: str = "13213f",
+        bg: str = "ffffff",
     ):
         return qr_response(data, format, size, fg, bg)
 
