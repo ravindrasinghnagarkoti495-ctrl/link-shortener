@@ -36,7 +36,7 @@ if (!reduceMotion) {
 function startFluid() {
   const canvas = document.getElementById('fluid')
   const ctx = canvas.getContext('2d')
-  const dark = window.matchMedia('(prefers-color-scheme: dark)')
+  const isDark = () => root.dataset.theme === 'dark'
 
   // drawn at a fraction of screen resolution: the blobs are blurred anyway, so it
   // looks the same and costs a lot less
@@ -114,9 +114,9 @@ function startFluid() {
     }
 
     // --- blobs ---
-    const palette = dark.matches ? palettes.dark : palettes.light
+    const palette = isDark() ? palettes.dark : palettes.light
     ctx.clearRect(0, 0, width, height)
-    ctx.globalCompositeOperation = dark.matches ? 'screen' : 'source-over'
+    ctx.globalCompositeOperation = isDark() ? 'screen' : 'source-over'
     const scrollShift = (scroll * SCALE) / 3
 
     for (const b of blobs) {

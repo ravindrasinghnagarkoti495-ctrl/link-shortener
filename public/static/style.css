@@ -45,37 +45,35 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1426;
-    --surface: rgba(20, 34, 62, 0.72);
-    --surface-solid: #15233f;
-    --line: rgba(220, 232, 246, 0.08);
-    --line-strong: rgba(220, 232, 246, 0.16);
-    --text: #e8eff8;
-    --muted: #9fb0c9;
-    --faint: #6f81a0;
-    --accent: #b8cfe6;
-    --accent-text: #0f1b33;
-    --accent-soft: rgba(169, 196, 226, 0.14);
-    --em: #b8cfe6;
-    --danger: #e9a3ad;
-    --danger-soft: rgba(233, 163, 173, 0.14);
+:root[data-theme='dark'] {
+  --bg: #0b1426;
+  --surface: rgba(20, 34, 62, 0.72);
+  --surface-solid: #15233f;
+  --line: rgba(220, 232, 246, 0.08);
+  --line-strong: rgba(220, 232, 246, 0.16);
+  --text: #e8eff8;
+  --muted: #9fb0c9;
+  --faint: #6f81a0;
+  --accent: #b8cfe6;
+  --accent-text: #0f1b33;
+  --accent-soft: rgba(169, 196, 226, 0.14);
+  --em: #b8cfe6;
+  --danger: #e9a3ad;
+  --danger-soft: rgba(233, 163, 173, 0.14);
 
-    --grad-accent: linear-gradient(140deg, #cfe0f1, #8fb3dc);
-    --grad-text: linear-gradient(100deg, #cfe0f1 10%, #7aa0d4 90%);
-    --grad-card: linear-gradient(160deg, rgba(27, 44, 78, 0.8), rgba(15, 27, 51, 0.6));
-    --grad-bar: linear-gradient(180deg, #cfe0f1, #5f83b8);
+  --grad-accent: linear-gradient(140deg, #cfe0f1, #8fb3dc);
+  --grad-text: linear-gradient(100deg, #cfe0f1 10%, #7aa0d4 90%);
+  --grad-card: linear-gradient(160deg, rgba(27, 44, 78, 0.8), rgba(15, 27, 51, 0.6));
+  --grad-bar: linear-gradient(180deg, #cfe0f1, #5f83b8);
 
-    --wash-1: rgba(44, 74, 124, 0.6);
-    --wash-2: rgba(169, 196, 226, 0.14);
-    --wash-3: rgba(27, 42, 74, 0.8);
-    --wash-4: rgba(15, 27, 51, 0.85);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.25), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
-    --focus: rgba(184, 207, 230, 0.25);
-    color-scheme: dark;
-  }
+  --wash-1: rgba(44, 74, 124, 0.6);
+  --wash-2: rgba(169, 196, 226, 0.14);
+  --wash-3: rgba(27, 42, 74, 0.8);
+  --wash-4: rgba(15, 27, 51, 0.85);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.25), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+  --focus: rgba(184, 207, 230, 0.25);
+  color-scheme: dark;
 }
 
 * {
@@ -224,6 +222,7 @@ button {
 
 .tab {
   padding: 8px 16px;
+  white-space: nowrap;
   border: 0;
   border-radius: 10px;
   background: transparent;
@@ -287,6 +286,270 @@ button {
 .topbar__link:hover {
   background: var(--accent-soft);
   color: var(--text);
+}
+
+/* ---------- day / night toggle ----------
+   From Uiverse.io by RiccardoRapelli - https://uiverse.io/RiccardoRapelli/jolly-chicken-91
+   MIT License, Copyright (c) RiccardoRapelli (Riccardo Rapelli)
+   Classes renamed to daynight__*, sky colours matched to the site (powder blue by day,
+   midnight navy by night). Checked = night. */
+
+.daynight {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 60px;
+  height: 34px;
+}
+
+.daynight__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.daynight__slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 34px;
+  background-color: #6f97cc;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.daynight__sun-moon {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #ffd84d;
+  transition: 0.4s;
+}
+
+.daynight__input:checked + .daynight__slider {
+  background-color: #0b1426;
+}
+
+.daynight__input:focus-visible + .daynight__slider {
+  box-shadow: 0 0 0 2px var(--powder);
+}
+
+.daynight__input:checked + .daynight__slider .daynight__sun-moon {
+  transform: translateX(26px);
+  background-color: white;
+  animation: daynight-rotate 0.6s ease-in-out both;
+}
+
+.daynight svg {
+  position: absolute;
+  display: block;
+}
+
+.daynight__moon-dot {
+  opacity: 0;
+  transition: 0.4s;
+  fill: gray;
+  z-index: 4;
+}
+
+.daynight__input:checked + .daynight__slider .daynight__moon-dot {
+  opacity: 1;
+}
+
+.daynight__moon-dot--1 {
+  left: 10px;
+  top: 3px;
+  width: 6px;
+  height: 6px;
+}
+
+.daynight__moon-dot--2 {
+  left: 2px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+}
+
+.daynight__moon-dot--3 {
+  left: 16px;
+  top: 18px;
+  width: 3px;
+  height: 3px;
+}
+
+.daynight__ray {
+  z-index: -1;
+  fill: white;
+  opacity: 10%;
+}
+
+.daynight__ray--1 {
+  left: -8px;
+  top: -8px;
+  width: 43px;
+  height: 43px;
+}
+
+.daynight__ray--2 {
+  left: -50%;
+  top: -50%;
+  width: 55px;
+  height: 55px;
+}
+
+.daynight__ray--3 {
+  left: -18px;
+  top: -18px;
+  width: 60px;
+  height: 60px;
+}
+
+.daynight__cloud {
+  animation: daynight-cloud 6s infinite;
+}
+
+.daynight__cloud--light {
+  fill: #eee;
+}
+
+.daynight__cloud--dark {
+  fill: #ccc;
+  animation-delay: 1s;
+}
+
+.daynight__cloud--1 {
+  left: 30px;
+  top: 15px;
+  width: 40px;
+}
+
+.daynight__cloud--2 {
+  left: 44px;
+  top: 10px;
+  width: 20px;
+}
+
+.daynight__cloud--3 {
+  left: 18px;
+  top: 24px;
+  width: 30px;
+}
+
+.daynight__cloud--4 {
+  left: 36px;
+  top: 18px;
+  width: 40px;
+}
+
+.daynight__cloud--5 {
+  left: 48px;
+  top: 14px;
+  width: 20px;
+}
+
+.daynight__cloud--6 {
+  left: 22px;
+  top: 26px;
+  width: 30px;
+}
+
+.daynight__stars {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-32px);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.daynight__star {
+  fill: white;
+  transition: 0.4s;
+  animation: daynight-twinkle 2s infinite;
+}
+
+.daynight__input:checked + .daynight__slider .daynight__stars {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.daynight__star--1 {
+  width: 20px;
+  top: 2px;
+  left: 3px;
+  animation-delay: 0.3s;
+}
+
+.daynight__star--2 {
+  width: 6px;
+  top: 16px;
+  left: 3px;
+}
+
+.daynight__star--3 {
+  width: 12px;
+  top: 20px;
+  left: 10px;
+  animation-delay: 0.6s;
+}
+
+.daynight__star--4 {
+  width: 18px;
+  top: 0;
+  left: 18px;
+  animation-delay: 1.3s;
+}
+
+/* "rotate-center" in the original isn't defined there; this spins the moon in as it
+   slides over. It uses the separate rotate property so it doesn't undo the slide. */
+@keyframes daynight-rotate {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes daynight-cloud {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes daynight-twinkle {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+  80% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* the circle-reveal animation in theme.js does the work; turn off the default fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ---------- layout ---------- */
@@ -515,11 +778,9 @@ fieldset.field legend {
   -webkit-text-stroke: 1px var(--text-stroke-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  .stroke-btn {
-    --text-stroke-color: rgba(232, 239, 248, 0.55);
-    --animation-color: #a9c4e2;
-  }
+:root[data-theme='dark'] .stroke-btn {
+  --text-stroke-color: rgba(232, 239, 248, 0.55);
+  --animation-color: #a9c4e2;
 }
 
 .stroke-btn__fill {
@@ -1079,9 +1340,11 @@ input[type='range'] {
 }
 
 .qr-frame img {
-  width: 82%;
-  height: 82%;
+  width: 60%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 10px;
+  transition: width 0.45s var(--spring);
   image-rendering: pixelated;
   box-shadow: var(--shadow);
 }
@@ -1409,8 +1672,18 @@ input[type='range'] {
     top: 10px;
   }
 
-  .topbar__link {
+  .topbar {
+    gap: 10px;
+    padding: 7px 8px;
+  }
+
+  .brand__name {
     display: none;
+  }
+
+  .tab {
+    padding: 8px 14px;
+    white-space: nowrap;
   }
 
   .main {

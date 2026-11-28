@@ -18,7 +18,10 @@ The same code runs in two places: as a normal server with SQLite (Docker / uvico
 - every short link comes with a QR code you can download as PNG or SVG
 - see how many times each link was clicked, a 7-day chart and where the clicks came from
 - set links to stop working after 1, 7, 30 or 90 days
-- a separate QR tool for any link or text, with colour presets and size
+- a separate QR tool for any link or text, with colour presets and a size slider that shows
+  the real PNG size
+- day / night switch; the new theme spreads out in a circle from the switch, and the choice
+  is remembered
 - fluid motion: soft blobs drift behind the page and follow the pointer, the heading's words
   float away at different speeds as you scroll, and cards lean with scroll speed before
   settling back. It's plain canvas and spring physics (`public/static/fluid.js`), and it

@@ -390,14 +390,25 @@ function renderQrTool() {
   qrTimer = setTimeout(() => {
     const data = $('#qr-data').value.trim() || ' '
     const params = { data, fg: $('#qr-fg').value.slice(1), bg: $('#qr-bg').value.slice(1) }
-    const size = $('#qr-size').value
-    $('#qr-size-out').textContent = size
-    $('#qr-preview').src = qrUrl('/api/qr', { ...params, size: 8 })
+    const size = Number($('#qr-size').value)
+    const slider = $('#qr-size')
+    const min = Number(slider.min)
+    const max = Number(slider.max)
+    // the preview is the real download, shown bigger or smaller with the slider
+    const preview = $('#qr-preview')
+    preview.style.width = `${32 + ((size - min) / (max - min)) * 68}%`
+    preview.src = qrUrl('/api/qr', { ...params, size })
     $('#qr-dl-png').href = qrUrl('/api/qr', { ...params, size })
     $('#qr-dl-svg').href = qrUrl('/api/qr', { ...params, format: 'svg' })
   }, 150)
 }
 
 ;['#qr-data', '#qr-fg', '#qr-bg', '#qr-size'].forEach((sel) => $(sel).addEventListener('input', renderQrTool))
+
+// show the real pixel size of the PNG once the preview has loaded
+$('#qr-preview').addEventListener('load', (e) => {
+  const { naturalWidth: w, naturalHeight: h } = e.target
+  $('#qr-size-out').textContent = `${w} × ${h} px`
+})
 
 renderLinks()

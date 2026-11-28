@@ -13,6 +13,17 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/style.css" />
+    <script>
+      // pick the theme before the page paints, so there's no flash of the wrong one
+      ;(function () {
+        var t
+        try {
+          t = localStorage.getItem('snip:theme')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
   </head>
   <body>
     <div class="wash" aria-hidden="true"></div>
@@ -23,7 +34,7 @@
         <span class="brand__logo" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M10 14l4-4M9 11.5l-1.5 1.5a2.5 2.5 0 003.5 3.5l1.5-1.5M15 12.5l1.5-1.5a2.5 2.5 0 00-3.5-3.5L11.5 9" /></svg>
         </span>
-        Snip
+        <span class="brand__name">Snip</span>
       </a>
       <nav class="tabs" role="tablist" aria-label="Tools">
         <button class="tab tab--active" role="tab" aria-selected="true" aria-controls="panel-shorten" id="tab-shorten" data-tab="shorten">
@@ -31,6 +42,33 @@
         </button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="panel-qr" id="tab-qr" data-tab="qr">QR code</button>
       </nav>
+      <!-- From Uiverse.io by RiccardoRapelli - https://uiverse.io/RiccardoRapelli/jolly-chicken-91 -->
+      <!-- MIT License, Copyright (c) RiccardoRapelli (Riccardo Rapelli) -->
+      <label class="daynight" title="Switch between day and night">
+        <input class="daynight__input" type="checkbox" id="theme-toggle" aria-label="Dark mode" />
+        <span class="daynight__slider">
+          <span class="daynight__sun-moon">
+            <svg class="daynight__moon-dot daynight__moon-dot--1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__moon-dot daynight__moon-dot--2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__moon-dot daynight__moon-dot--3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__ray daynight__ray--1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__ray daynight__ray--2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__ray daynight__ray--3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--dark daynight__cloud--1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--dark daynight__cloud--2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--dark daynight__cloud--3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--light daynight__cloud--4" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--light daynight__cloud--5" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="daynight__cloud daynight__cloud--light daynight__cloud--6" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"></circle></svg>
+          </span>
+          <span class="daynight__stars">
+            <svg class="daynight__star daynight__star--1" viewBox="0 0 20 20" aria-hidden="true"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+            <svg class="daynight__star daynight__star--2" viewBox="0 0 20 20" aria-hidden="true"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+            <svg class="daynight__star daynight__star--3" viewBox="0 0 20 20" aria-hidden="true"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+            <svg class="daynight__star daynight__star--4" viewBox="0 0 20 20" aria-hidden="true"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+          </span>
+        </span>
+      </label>
     </header>
 
     <main class="main">
@@ -194,8 +232,8 @@
             </div>
 
             <label class="field">
-              <span>Size <output id="qr-size-out">10</output></span>
-              <input type="range" id="qr-size" min="4" max="24" value="10" />
+              <span>Size <output id="qr-size-out">…</output></span>
+              <input type="range" id="qr-size" min="4" max="24" value="10" aria-describedby="qr-size-out" />
             </label>
           </div>
 
@@ -220,5 +258,6 @@
     <script type="module" src="/static/app.js"></script>
     <script type="module" src="/static/fluid.js"></script>
     <script type="module" src="/static/press.js"></script>
+    <script type="module" src="/static/theme.js"></script>
   </body>
 </html>
