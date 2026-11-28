@@ -1,5 +1,7 @@
 // Front end for the shortener. Plain JS, no build step: the API does the real work.
 
+import { flashSuccess } from './press.js'
+
 const $ = (sel) => document.querySelector(sel)
 const STORAGE_KEY = 'snip:links'
 
@@ -33,9 +35,10 @@ function toast(message) {
   toastTimer = setTimeout(() => (el.hidden = true), 2200)
 }
 
-async function copy(text) {
+async function copy(text, button, label) {
   try {
     await navigator.clipboard.writeText(text)
+    flashSuccess(button, label)
     toast('Copied to clipboard')
   } catch {
     toast('Copy failed, select the link and copy it manually')
@@ -127,6 +130,7 @@ form.addEventListener('submit', async (e) => {
 
   const button = $('#shorten-btn')
   button.disabled = true
+  button.classList.add('is-loading')
   button.textContent = 'Shortening…'
   try {
     const res = await fetch('/api/links', {
@@ -159,6 +163,7 @@ form.addEventListener('submit', async (e) => {
     showError('Couldn’t reach the server, try again')
   } finally {
     button.disabled = false
+    button.classList.remove('is-loading')
     button.textContent = 'Shorten'
   }
 })
@@ -175,7 +180,7 @@ function showResult(link) {
   short.textContent = prettyUrl(link.short_url)
   $('#result-long').textContent = link.url
   $('#open-btn').href = link.short_url
-  $('#copy-btn').onclick = () => copy(link.short_url)
+  $('#copy-btn').onclick = (e) => copy(link.short_url, e.currentTarget, 'Copied ✓')
   $('#result-meta').textContent = link.expires_at
     ? `Stops working on ${new Date(link.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
     : 'Never expires'
@@ -286,7 +291,7 @@ async function renderLinks() {
       el(
         'div',
         { class: 'link__actions' },
-        el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Copy short link', onclick: () => copy(link.short_url) }, iconCopy()),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Copy short link', onclick: (e) => copy(link.short_url, e.currentTarget) }, iconCopy()),
         el(
           'a',
           { class: 'icon-btn', href: qrUrl(link.qr_url, { size: 16 }), download: `${link.code}.png`, 'aria-label': 'Download QR code' },
