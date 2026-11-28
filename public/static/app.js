@@ -159,11 +159,6 @@ form.addEventListener('submit', async (e) => {
     })
     save(saved)
     renderLinks()
-
-// open the QR tool straight away when the link ends in #qr
-if (location.hash === '#qr') {
-  document.getElementById('tab-qr').click()
-}
     form.reset()
     $('#alias-echo').textContent = 'my-cv'
   } catch {
@@ -256,24 +251,55 @@ function details(stats) {
   )
 }
 
-async function removeLink(link) {
-  if (!confirm(`Delete ${prettyUrl(link.short_url)}? It will stop working for everyone.`)) return
-  const res = await fetch(`/api/links/${encodeURIComponent(link.code)}`, {
-    method: 'DELETE',
-    headers: { 'X-Manage-Token': link.token },
-  })
-  if (res.ok || res.status === 404) {
-    save(loadSaved().filter((l) => l.code !== link.code))
-    renderLinks()
+// Deleting asks for a second tap instead of a browser confirm() popup: those are blocked
+// inside frames and by some phone browsers, which made delete silently do nothing.
+const DELETE_ARM_MS = 3000
 
-// open the QR tool straight away when the link ends in #qr
-if (location.hash === '#qr') {
-  document.getElementById('tab-qr').click()
-}
-    toast('Link deleted')
-  } else {
-    toast('Couldn’t delete that link')
+async function removeLink(link, button, row) {
+  if (!button.classList.contains('is-armed')) {
+    button.classList.add('is-armed')
+    button.setAttribute('aria-label', 'Tap again to delete')
+    clearTimeout(button._disarm)
+    button._disarm = setTimeout(() => {
+      button.classList.remove('is-armed')
+      button.setAttribute('aria-label', 'Delete link')
+    }, DELETE_ARM_MS)
+    return
   }
+  clearTimeout(button._disarm)
+  button.disabled = true
+
+  try {
+    const res = await fetch(`/api/links/${encodeURIComponent(link.code)}`, {
+      method: 'DELETE',
+      headers: { 'X-Manage-Token': link.token },
+    })
+    if (!res.ok && res.status !== 404) {
+      toast(res.status === 403 ? 'This browser doesn\u2019t own that link' : 'Couldn\u2019t delete that link')
+      button.disabled = false
+      button.classList.remove('is-armed')
+      return
+    }
+  } catch {
+    toast('Couldn\u2019t reach the server, try again')
+    button.disabled = false
+    button.classList.remove('is-armed')
+    return
+  }
+
+  save(loadSaved().filter((l) => l.code !== link.code))
+  row.classList.add('link--leaving')
+  let done = false
+  const finish = () => {
+    if (!done) {
+      done = true
+      renderLinks()
+    }
+  }
+  // only the row's own animation counts (ripples inside it end too, and bubble up)
+  row.addEventListener('animationend', (e) => e.target === row && finish())
+  setTimeout(finish, 600) // in case animations are switched off
+  toast('Link deleted')
 }
 
 async function renderLinks() {
@@ -310,7 +336,7 @@ async function renderLinks() {
           iconQr(),
         ),
         link.token &&
-          el('button', { class: 'icon-btn icon-btn--danger', type: 'button', 'aria-label': 'Delete link', onclick: () => removeLink(link) }, iconTrash()),
+          el('button', { class: 'icon-btn icon-btn--danger', type: 'button', 'aria-label': 'Delete link', onclick: (e) => removeLink(link, e.currentTarget, e.currentTarget.closest('.link')) }, iconTrash()),
       ),
     )
     list.append(row)
