@@ -472,11 +472,25 @@ fieldset.field legend {
   padding: 0;
 }
 
-/* expiry choices as pills instead of a native dropdown */
+/*
+  Expiry choices: "fold" buttons, the top-left corner peels down on hover.
+  From Uiverse.io by ferlagher - https://uiverse.io/ferlagher/afraid-dingo-99
+  MIT License, Copyright (c) ferlagher (Fernanda Laguna Hermida)
+  Adapted to radio buttons and the navy / powder blue palette.
+*/
 .pills {
+  /* colour of the card behind the buttons, shown where the corner folds away */
+  --fold-bg: #f6f9fd;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  padding: 2px 0 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pills {
+    --fold-bg: #17264a;
+  }
 }
 
 .pill {
@@ -491,35 +505,80 @@ fieldset.field legend {
 }
 
 .pill span {
+  /* face colour, plus the underside of the fold (darker edge, then the face colour) */
+  --pill-bg: #ffffff;
+  --fold-a: #c9d8ea;
+  --fold-b: #e6eef8;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 9px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface-solid);
+  /* a little extra room on the left so the folded corner doesn't cover the text */
+  padding: 0.7em 1.4em 0.7em 1.8em;
+  border: none;
+  border-radius: 0.5em;
+  background: var(--pill-bg);
   color: var(--muted);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
-  transition:
-    background 0.25s var(--ease),
-    color 0.2s,
-    border-color 0.2s,
-    box-shadow 0.25s var(--ease),
-    transform 0.2s var(--spring);
+  box-shadow: 0.5em 0.5em 0.5em rgba(15, 27, 51, 0.16);
+}
+
+.pill span::before {
+  position: absolute;
+  content: '';
+  height: 0;
+  width: 0;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    135deg,
+    var(--fold-bg) 0%,
+    var(--fold-bg) 50%,
+    var(--fold-a) 50%,
+    var(--fold-b) 60%
+  );
+  border-radius: 0 0 0.5em 0;
+  box-shadow: 0.2em 0.2em 0.2em rgba(15, 27, 51, 0.25);
+  transition: 0.3s;
+}
+
+.pill:hover span::before,
+.pill input:focus-visible + span::before {
+  width: 1.6em;
+  height: 1.6em;
 }
 
 .pill:hover span {
-  border-color: var(--powder);
   color: var(--text);
 }
 
 .pill input:checked + span {
-  border-color: transparent;
+  --fold-a: #0f1b33;
+  --fold-b: #2c4a7c;
   background: var(--grad-accent);
   color: var(--accent-text);
-  box-shadow: 0 8px 18px -10px rgba(15, 27, 51, 0.7);
-  transform: scale(1.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pill span {
+    --pill-bg: #1f3157;
+    --fold-a: #0f1b33;
+    --fold-b: #1b2a4a;
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.35);
+  }
+
+  .pill input:checked + span {
+    --fold-a: #6f93c7;
+    --fold-b: #a9c4e2;
+  }
+}
+
+/* pressed: the button sinks towards its shadow */
+.pills .pill:active span {
+  scale: 1;
+  box-shadow: 0.2em 0.2em 0.3em rgba(15, 27, 51, 0.25);
+  transform: translate(0.1em, 0.1em);
 }
 
 .pill input:focus-visible + span {
