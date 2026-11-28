@@ -1,0 +1,25 @@
+{
+  // Cloudflare Workers config. Deploy with: uv run pywrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snip",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["python_workers"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "snip",
+      // replace with the id printed by: uv run pywrangler d1 create snip
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // index.html and /static/* are served straight from here; every other path
+  // (the API and the short codes) goes to the Python worker
+  "assets": {
+    "directory": "./public"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

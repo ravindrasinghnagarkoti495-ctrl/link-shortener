@@ -1,11 +1,12 @@
+import asyncio
 from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.config import Settings
-from app.links import utcnow
-from app.main import create_app
+from snip.config import Settings
+from snip.links import utcnow
+from snip.main import create_app
 
 
 @pytest.fixture
@@ -89,7 +90,7 @@ def test_refuses_to_shorten_its_own_links(client):
 
 def test_expired_links_stop_working(client):
     store = client.app.state.store
-    link, _ = store.create("https://example.com", expires_in_days=1, now=utcnow() - timedelta(days=2))
+    link, _ = asyncio.run(store.create("https://example.com", expires_in_days=1, now=utcnow() - timedelta(days=2)))
 
     res = client.get(f"/{link.code}", follow_redirects=False)
     assert res.status_code == 410

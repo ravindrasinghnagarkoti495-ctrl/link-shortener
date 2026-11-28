@@ -3,17 +3,22 @@ name = "link-shortener"
 version = "1.0.0"
 description = "Link shortener with click stats and QR codes, built with FastAPI."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Ravindra Singh Nagarkoti" }]
+# What the Cloudflare Worker needs. pywrangler bundles these on deploy.
+dependencies = ["fastapi", "segno"]
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py39"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]

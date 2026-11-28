@@ -7,3 +7,7 @@ data/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+.wrangler/
+python_modules/
+node_modules/
+pylock.toml

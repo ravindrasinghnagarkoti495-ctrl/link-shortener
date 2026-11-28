@@ -6,13 +6,13 @@ Everything that touches the database lives here so the HTTP layer stays thin.
 import hashlib
 import re
 import secrets
-import sqlite3
 import string
-import threading
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import urlsplit
+
+from .db import Duplicate
 
 ALPHABET = string.ascii_letters + string.digits
 CODE_LENGTH = 7  # 62^7 ≈ 3.5 trillion codes
@@ -78,12 +78,13 @@ def validate_alias(alias: str) -> str:
 
 
 class LinkStore:
-    def __init__(self, conn: sqlite3.Connection) -> None:
-        self.conn = conn
-        # sqlite3 connections aren't safe to share across threads without a lock
-        self._lock = threading.Lock()
+    """All link and click queries. ``db`` is a ``SqliteDB`` or ``D1DB`` (see db.py)."""
 
-    def _row_to_link(self, row: sqlite3.Row) -> Link:
+    def __init__(self, db) -> None:
+        self.db = db
+
+    @staticmethod
+    def _row_to_link(row: Dict) -> Link:
         return Link(
             code=row["code"],
             url=row["url"],
@@ -91,7 +92,7 @@ class LinkStore:
             expires_at=_parse(row["expires_at"]),
         )
 
-    def create(
+    async def create(
         self,
         url: str,
         alias: Optional[str] = None,
@@ -108,66 +109,66 @@ class LinkStore:
         for _ in range(attempts):
             code = alias or "".join(secrets.choice(ALPHABET) for _ in range(CODE_LENGTH))
             try:
-                with self._lock:
-                    self.conn.execute(
-                        "INSERT INTO links (code, url, created_at, expires_at, token_hash) VALUES (?, ?, ?, ?, ?)",
-                        (code, url, _iso(now), _iso(expires_at) if expires_at else None, _hash_token(token)),
-                    )
+                await self.db.run(
+                    "INSERT INTO links (code, url, created_at, expires_at, token_hash) VALUES (?, ?, ?, ?, ?)",
+                    code,
+                    url,
+                    _iso(now),
+                    _iso(expires_at) if expires_at else None,
+                    _hash_token(token),
+                )
                 return Link(code, url, now, expires_at), token
-            except sqlite3.IntegrityError:
+            except Duplicate:
                 if alias:
                     raise LinkError(f'"{alias}" is already taken, try another name', status=409) from None
         raise LinkError("Couldn't generate a free code, please try again", status=503)
 
-    def get(self, code: str) -> Optional[Link]:
-        with self._lock:
-            row = self.conn.execute("SELECT * FROM links WHERE code = ?", (code,)).fetchone()
+    async def get(self, code: str) -> Optional[Link]:
+        row = await self.db.one("SELECT * FROM links WHERE code = ?", code)
         return self._row_to_link(row) if row else None
 
-    def record_click(self, code: str, referrer: Optional[str], now: Optional[datetime] = None) -> None:
+    async def record_click(self, code: str, referrer: Optional[str], now: Optional[datetime] = None) -> None:
         host = urlsplit(referrer).hostname if referrer else None
-        with self._lock:
-            self.conn.execute(
-                "INSERT INTO clicks (code, clicked_at, referrer) VALUES (?, ?, ?)",
-                (code, _iso(now or utcnow()), host),
-            )
+        await self.db.run(
+            "INSERT INTO clicks (code, clicked_at, referrer) VALUES (?, ?, ?)",
+            code,
+            _iso(now or utcnow()),
+            host,
+        )
 
-    def delete(self, code: str, token: str) -> None:
-        with self._lock:
-            row = self.conn.execute("SELECT token_hash FROM links WHERE code = ?", (code,)).fetchone()
-            if row is None:
-                raise LinkError("Link not found", status=404)
-            if not secrets.compare_digest(row["token_hash"], _hash_token(token)):
-                raise LinkError("That token can't delete this link", status=403)
-            self.conn.execute("DELETE FROM links WHERE code = ?", (code,))
+    async def delete(self, code: str, token: str) -> None:
+        row = await self.db.one("SELECT token_hash FROM links WHERE code = ?", code)
+        if row is None:
+            raise LinkError("Link not found", status=404)
+        if not secrets.compare_digest(row["token_hash"], _hash_token(token)):
+            raise LinkError("That token can't delete this link", status=403)
+        await self.db.run("DELETE FROM clicks WHERE code = ?", code)
+        await self.db.run("DELETE FROM links WHERE code = ?", code)
 
-    def stats(self, code: str, days: int = 7, now: Optional[datetime] = None) -> Dict:
+    async def stats(self, code: str, days: int = 7, now: Optional[datetime] = None) -> Dict:
         now = now or utcnow()
         start = (now - timedelta(days=days - 1)).date()
-        with self._lock:
-            total, last = self.conn.execute(
-                "SELECT COUNT(*), MAX(clicked_at) FROM clicks WHERE code = ?", (code,)
-            ).fetchone()
-            per_day = dict(
-                self.conn.execute(
-                    "SELECT substr(clicked_at, 1, 10) AS day, COUNT(*) FROM clicks "
-                    "WHERE code = ? AND clicked_at >= ? GROUP BY day",
-                    (code, start.isoformat()),
-                ).fetchall()
-            )
-            referrers = self.conn.execute(
-                "SELECT COALESCE(referrer, 'direct') AS source, COUNT(*) AS n FROM clicks "
-                "WHERE code = ? GROUP BY source ORDER BY n DESC LIMIT 5",
-                (code,),
-            ).fetchall()
+        totals = await self.db.one("SELECT COUNT(*) AS total, MAX(clicked_at) AS last FROM clicks WHERE code = ?", code)
+        per_day_rows = await self.db.all(
+            "SELECT substr(clicked_at, 1, 10) AS day, COUNT(*) AS n FROM clicks "
+            "WHERE code = ? AND clicked_at >= ? GROUP BY day",
+            code,
+            start.isoformat(),
+        )
+        referrers = await self.db.all(
+            "SELECT COALESCE(referrer, 'direct') AS source, COUNT(*) AS n FROM clicks "
+            "WHERE code = ? GROUP BY source ORDER BY n DESC LIMIT 5",
+            code,
+        )
 
+        per_day = {r["day"]: r["n"] for r in per_day_rows}
         daily: List[Dict] = []
         for i in range(days):
             day = (start + timedelta(days=i)).isoformat()
             daily.append({"date": day, "clicks": per_day.get(day, 0)})
         return {
-            "clicks": total,
-            "last_clicked_at": last,
+            "clicks": totals["total"] if totals else 0,
+            "last_clicked_at": totals["last"] if totals else None,
             "daily": daily,
             "top_referrers": [{"source": r["source"], "clicks": r["n"]} for r in referrers],
         }
