@@ -481,7 +481,7 @@ fieldset.field legend {
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  gap: 6px 16px;
   padding: 4px 0 2px;
 }
 
@@ -501,10 +501,10 @@ fieldset.field legend {
   --border-right: 4px;
   --text-stroke-color: rgba(27, 42, 74, 0.45);
   --animation-color: #2c4a7c;
-  --fs-size: 1.15em;
+  --fs-size: 0.9em;
   position: relative;
   display: inline-block;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   font-size: var(--fs-size);
   font-family: 'Inter', Arial, sans-serif;
   font-weight: 700;
