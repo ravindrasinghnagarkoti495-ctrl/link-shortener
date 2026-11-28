@@ -1,0 +1,20 @@
+[project]
+name = "link-shortener"
+version = "1.0.0"
+description = "Link shortener with click stats and QR codes, built with FastAPI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ravindra Singh Nagarkoti" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+extend-ignore = ["B008"]
