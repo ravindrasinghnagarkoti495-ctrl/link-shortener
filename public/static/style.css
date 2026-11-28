@@ -1581,6 +1581,22 @@ input[type='range'] {
     var(--surface-solid);
 }
 
+.qr-frame img[hidden],
+.qr-empty[hidden] {
+  display: none;
+}
+
+.qr-empty {
+  max-width: 70%;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.result__downloads .is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
 .qr-frame img {
   width: 60%;
   height: auto;

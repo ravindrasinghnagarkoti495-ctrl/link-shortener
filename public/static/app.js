@@ -426,7 +426,19 @@ let qrTimer
 function renderQrTool() {
   clearTimeout(qrTimer)
   qrTimer = setTimeout(() => {
-    const data = $('#qr-data').value.trim() || ' '
+    const data = $('#qr-data').value.trim()
+    const empty = !data
+    // nothing typed yet: show a hint instead of a QR for an empty string
+    $('#qr-preview').hidden = empty
+    $('#qr-empty').hidden = !empty
+    ;['#qr-dl-png', '#qr-dl-svg'].forEach((sel) => {
+      $(sel).classList.toggle('is-disabled', empty)
+      $(sel).setAttribute('aria-disabled', String(empty))
+    })
+    if (empty) {
+      $('#qr-size-out').textContent = '—'
+      return
+    }
     const params = { data, fg: $('#qr-fg').value.slice(1), bg: $('#qr-bg').value.slice(1) }
     const size = Number($('#qr-size').value)
     const slider = $('#qr-size')
