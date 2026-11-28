@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # set this to your domain when you deploy, e.g. https://sn.ip
+      PUBLIC_BASE_URL: ""
+    volumes:
+      - links-data:/data
+
+volumes:
+  links-data:
