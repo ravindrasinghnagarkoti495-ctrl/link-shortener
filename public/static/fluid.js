@@ -38,9 +38,9 @@ function startFluid() {
   const ctx = canvas.getContext('2d')
   const isDark = () => root.dataset.theme === 'dark'
 
-  // drawn at a fraction of screen resolution: the blobs are blurred anyway, so it
-  // looks the same and costs a lot less
-  const SCALE = 0.35
+  // drawn at a fraction of screen resolution and stretched up: the blobs are soft
+  // gradients anyway, so it looks the same and costs a lot less
+  const SCALE = 0.25
   let width = 0
   let height = 0
 
@@ -96,6 +96,12 @@ function startFluid() {
   }
 
   function frame(time) {
+    // hold still while the day/night switch is animating (see theme.js)
+    if (root.classList.contains('theme-switching')) {
+      requestAnimationFrame(frame)
+      return
+    }
+
     // --- scroll inertia ---
     const scroll = window.scrollY
     velocity += (scroll - lastScroll) * 0.6
