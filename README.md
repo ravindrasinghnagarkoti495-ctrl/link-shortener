@@ -8,6 +8,10 @@
 
 **Live:** https://snip.rsnsnip.workers.dev
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="Snip link shortener page in night mode: paste a link, your saved links, and the three-step how it works section" width="720">
+</p>
+
 A small link shortener with click stats and a QR code generator. The backend is FastAPI, and
 the front end is plain HTML, CSS and JS with no build step.
 
