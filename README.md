@@ -68,6 +68,13 @@ uv run pywrangler d1 migrations apply snip --remote
 uv run pywrangler deploy
 ```
 
+After the first setup, redeploying is one command (it uses Docker, so Node and uv don't
+need to be installed, and asks for the API token if it isn't set):
+
+```bash
+./scripts/deploy.sh
+```
+
 It goes live at `https://snip.<your-subdomain>.workers.dev`. To try the Worker on your machine
 first, with a local D1:
 
